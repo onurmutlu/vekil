@@ -24,6 +24,10 @@ jobs:
         working-directory: frontend
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+      - name: Add SoruPilot landing (/vekil/sorupilot/)
+        run: |
+          mkdir -p frontend/dist/sorupilot
+          cp webapp/landing.html frontend/dist/sorupilot/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
